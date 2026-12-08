@@ -374,6 +374,8 @@ async def restore_course(course_id: uuid.UUID, user: User = Depends(get_current_
     course.status, course.deleted_at = "ACTIVE", None
     await db.commit()
     await db.refresh(course)
+    from services.studio_mapping_notify import schedule_studio_course_mapping
+    schedule_studio_course_mapping(course.id)
     return course
 
 
@@ -421,6 +423,8 @@ async def create_course(body: CourseCreate, user: User = Depends(get_current_use
     db.add(course)
     await db.commit()
     await db.refresh(course)
+    from services.studio_mapping_notify import schedule_studio_course_mapping
+    schedule_studio_course_mapping(course.id)
     return course
 
 
@@ -442,6 +446,8 @@ async def activate_course(
     course.status = "ACTIVE"
     await db.commit()
     await db.refresh(course)
+    from services.studio_mapping_notify import schedule_studio_course_mapping
+    schedule_studio_course_mapping(course.id)
     return course
 
 

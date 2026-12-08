@@ -721,6 +721,9 @@ async def run_ingestion_pipeline(
                 nodes_created=nodes_created,
             )
         await db.commit()
+        if job.course_id:
+            from services.studio_mapping_notify import schedule_studio_course_mapping
+            schedule_studio_course_mapping(job.course_id)
 
     except Exception as e:
         # Intentional catch-all: never let unexpected errors bypass job state

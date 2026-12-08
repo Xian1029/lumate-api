@@ -28,6 +28,7 @@ from routers import (
     progress,
     quiz,
     scrape,
+    studio_integration,
     tasks,
     upload,
     usage,
@@ -81,6 +82,9 @@ def register_routers(app: FastAPI) -> None:
 
     for router, prefix, tags in CORE_ROUTERS:
         _include_router(app, router, prefix=prefix, tags=tags)
+
+    if settings.studio_integration_enabled:
+        _include_router(app, studio_integration.router, prefix="/api/integrations/studio", tags=["studio-integration"])
 
     # Built-in lightweight UI for CLI mode (no Node.js required).
     # Disabled when the full Next.js frontend handles the UI.

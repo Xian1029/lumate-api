@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from config import settings
 from database import get_db
 from libs.exceptions import ConflictError, NotFoundError
 from models.learning_plan import LearningPlan
@@ -59,6 +60,9 @@ async def launch_task(task_id: uuid.UUID, user: User = Depends(get_current_user)
     href = build_action_href(task_type=task.task_type, course_id=task.course_id,
                              content_node_id=task.content_node_id, node_exists=node_exists,
                              guided_session=True)
+    if settings.studio_integration_enabled and task.task_type == "LEARN" and node_exists:
+        separator = "&" if "?" in href else "?"
+        href = f"{href}{separator}studio_task={task.id}"
     await db.commit(); await db.refresh(task); await db.refresh(plan)
     return StartLearningPlanResponse(plan=_plan_response(plan), task=_task_response(task), href=href,
                                      target_module=module_for_task_type(task.task_type),

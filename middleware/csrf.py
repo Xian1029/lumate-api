@@ -31,6 +31,9 @@ _MUTATING_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 _EXEMPT_PREFIXES = (
     "/api/health",
     "/api/webhooks/",
+    # Server-to-server Studio result calls use timestamped HMAC instead of a
+    # browser cookie; all other Studio mutations retain normal CSRF checks.
+    "/api/integrations/studio/v1/learning-results",
     "/docs",
     "/openapi.json",
     "/api/auth/login",

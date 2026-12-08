@@ -15,3 +15,7 @@ sh build.sh
 **已有 Lumate 数据卷时必须保留原 ENCRYPTION_KEY。** 先备份数据库和上传卷，再停用旧组合式 Compose 容器；不要执行 `down -v`。本 Compose 继续使用原命名卷 `lumate-customized_data`、`lumate-customized_uploads`、`lumate-customized_redis`，不会清空学习数据。
 
 API 绑定 `127.0.0.1:8001`，Web 通过外部 Docker 网络 `lumate-network` 访问容器 `lumate-api:8000`。在不同主机部署时，需提供双方可达的 API 地址并配置 HTTPS、CORS 与网络访问策略。
+
+## Studio 集成
+
+集成默认关闭。与 Studio 配对时，在 API 的 `.env` 中设置 `STUDIO_CLIENT_ID=school-platform`，并配置与 Studio 一致的客户端密钥、Webhook 签名密钥及可互访的 URL。确认两端配置和网络连通后，再设置 `STUDIO_INTEGRATION_ENABLED=true` 并重启 API。不要把实际密钥提交到 Git。

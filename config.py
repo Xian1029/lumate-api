@@ -64,6 +64,16 @@ class Settings(BaseSettings):
     jwt_refresh_token_expire_days: int = 7
     admin_initial_password: str = ""
 
+    # Local Studio integration is opt-in and independent of the AI provider.
+    studio_integration_enabled: bool = False
+    studio_api_url: str = ""
+    studio_public_url: str = ""
+    studio_client_id: str = ""
+    studio_client_secret: str = ""
+    studio_origin: str = ""
+    studio_return_url: str = ""
+    studio_webhook_secret: str = ""
+
     # CORS
     # Local launcher may intentionally select another free frontend port.
     # Keep a bounded local range rather than failing CORS after a restart.
