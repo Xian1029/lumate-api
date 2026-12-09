@@ -61,11 +61,11 @@ async def _get_or_create_weekly_review_goal(
     goal = StudyGoal(
         user_id=user_id,
         course_id=None,
-        title="Stay on track this week",
-        objective="Refresh priorities every week, review deadlines, and keep one clear next study action active.",
-        success_metric="Complete a weekly review and keep the next action current.",
-        current_milestone="Weekly review queue initialized",
-        next_action="Review this week's queued study task.",
+        title="本周学习回顾",
+        objective="整理本周学习重点、检查截止日期，并确定下一步学习任务。",
+        success_metric="完成本周复习并明确下一步行动。",
+        current_milestone="已安排每周复习",
+        next_action="查看本周待处理的复习任务。",
         status="active",
         confidence="system",
         target_date=week_start + timedelta(days=6),
@@ -117,8 +117,8 @@ async def weekly_prep_job():
                     user_id=user_id,
                     goal_id=goal.id,
                     task_type="weekly_prep",
-                    title=f"Weekly review for {week_start.date().isoformat()}",
-                    summary="Scheduler queued a weekly review to refresh your study plan and next action.",
+                    title=f"每周复习（{week_start.date().isoformat()}）",
+                    summary="回顾学习计划，整理本周重点并确定下一步学习任务。",
                     source="scheduler",
                     input_json={
                         "trigger": "weekly_scheduler",
@@ -140,8 +140,8 @@ async def weekly_prep_job():
                 )
             await _push_notification(
                 user_id,
-                "Weekly Review Queued",
-                "OpenTutor queued your weekly review task. Approve or inspect it from the activity panel once it starts.",
+                "每周复习已安排",
+                "已为你安排本周复习任务。任务开始后，可在学习活动中查看并确认。",
                 category="weekly_prep",
             )
         except (ValueError, RuntimeError, ConnectionError, TimeoutError, OSError) as e:

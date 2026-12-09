@@ -16,10 +16,17 @@ router = APIRouter()
 
 
 def _serialize_notification(n: Notification) -> NotificationResponse:
+    title, body = n.title, n.body
+    # Older weekly reminders were stored with English copy and the former
+    # product name. Normalize this exact template without rewriting user data.
+    if (n.category == "weekly_prep" and title == "Weekly Review Queued"
+            and body == "OpenTutor queued your weekly review task. Approve or inspect it from the activity panel once it starts."):
+        title = "每周复习已安排"
+        body = "已为你安排本周复习任务。任务开始后，可在学习活动中查看并确认。"
     return NotificationResponse(
         id=str(n.id),
-        title=n.title,
-        body=n.body,
+        title=title,
+        body=body,
         category=n.category,
         read=n.read,
         course_id=str(n.course_id) if n.course_id else None,

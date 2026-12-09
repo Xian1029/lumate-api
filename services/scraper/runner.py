@@ -254,10 +254,8 @@ def _notify_scrape_disabled(source: ScrapeSource):
         loop = asyncio.get_running_loop()
         loop.create_task(_push_notification(
             source.user_id,
-            "Auto-Scrape Disabled",
-            f"Scraping for '{source.label or source.url}' was disabled after "
-            f"{source.consecutive_failures} consecutive failures. "
-            "Please check the URL and re-enable.",
+            "自动抓取已暂停",
+            f"{source.label or source.url} 连续失败 {source.consecutive_failures} 次，已暂停自动抓取。请检查地址后重新启用。",
             category="scrape_alert",
         ))
     except RuntimeError:
@@ -270,9 +268,8 @@ def _notify_auth_expired(source: ScrapeSource):
         loop = asyncio.get_running_loop()
         loop.create_task(_push_notification(
             source.user_id,
-            "Authentication Expired",
-            f"Session expired for '{source.auth_domain or source.url}'. "
-            "Please re-login to continue auto-scraping.",
+            "抓取账号登录已过期",
+            f"{source.auth_domain or source.url} 的登录状态已过期。请重新登录后继续自动抓取。",
             category="scrape_auth_expired",
         ))
     except RuntimeError:

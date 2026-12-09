@@ -112,10 +112,10 @@ async def daily_brief_job():
         name="Daily brief",
         generator_module="services.report.generator",
         generator_func_name="generate_daily_brief",
-        title="Good morning — your daily learning brief",
+        title="今日学习简报",
         category="daily_brief",
         dedup_pattern="%Y-%m-%d",
-        action_label="View Dashboard",
+        action_label="查看首页",
     )
 
 
@@ -128,10 +128,10 @@ async def weekly_report_job():
         name="Weekly report",
         generator_module="services.report.generator",
         generator_func_name="generate_weekly_report",
-        title="Your weekly learning summary",
+        title="本周学习总结",
         category="weekly_report",
         dedup_pattern="%Y-%W",
-        action_label="View Details",
+        action_label="查看详情",
     )
 
 
@@ -385,8 +385,8 @@ async def heartbeat_review_job():
 
                 await _push_notification(
                     user_id,
-                    title=f"Review needed: {course_name}",
-                    body=summary["recommendation"],
+                    title=f"待复习：{course_name}",
+                    body=f"有 {summary['urgent_count']} 个知识点需要优先复习，请进入课程查看。",
                     category="review_reminder",
                     data={
                         "course_id": str(course_id),

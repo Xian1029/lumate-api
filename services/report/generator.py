@@ -29,6 +29,7 @@ Format as a short morning brief (under 200 words):
 4. One motivational insight
 
 Use friendly, casual tone. No headers longer than 3 words.
+Write the entire report in Simplified Chinese. Do not use the former product name OpenTutor.
 """
 
 WEEKLY_REPORT_PROMPT = """\
@@ -43,6 +44,7 @@ Format as a weekly report (under 400 words):
 5. Next Week's Suggestions — 2-3 concrete actions
 
 Use a supportive, data-driven tone.
+Write the entire report in Simplified Chinese. Do not use the former product name OpenTutor.
 """
 
 
@@ -288,23 +290,23 @@ async def generate_weekly_report(
 
 def _format_fallback_report(data: dict, period: str) -> str:
     """Simple text fallback when LLM is unavailable."""
-    lines = [f"## {'Daily Brief' if period == 'daily' else 'Weekly Summary'}\n"]
+    lines = [f"## {'今日学习简报' if period == 'daily' else '本周学习总结'}\n"]
 
     if data["session_count"]:
-        lines.append(f"- {data['session_count']} study sessions, {data['total_study_minutes']} minutes total")
+        lines.append(f"- 学习 {data['session_count']} 次，累计 {data['total_study_minutes']} 分钟")
     else:
-        lines.append("- No study sessions recorded")
+        lines.append("- 暂无学习记录")
 
     if data["problems_attempted"]:
-        lines.append(f"- {data['problems_attempted']} problems attempted (avg score: {data['average_score']:.0%})")
+        lines.append(f"- 完成 {data['problems_attempted']} 道题，平均得分率 {data['average_score']:.0%}")
 
     if data["overdue_review_items"]:
-        lines.append(f"- {data['overdue_review_items']} items overdue for review")
+        lines.append(f"- 有 {data['overdue_review_items']} 项内容待复习")
 
     if data["active_goals"]:
-        lines.append("\n**Active Goals:**")
+        lines.append("\n**进行中的目标：**")
         for g in data["active_goals"][:3]:
-            deadline = f" (due in {g['days_until_target']}d)" if g.get("days_until_target") is not None else ""
+            deadline = f"（距离目标日期 {g['days_until_target']} 天）" if g.get("days_until_target") is not None else ""
             lines.append(f"- {g['title']}{deadline}")
 
     return "\n".join(lines)
