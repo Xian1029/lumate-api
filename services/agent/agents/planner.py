@@ -22,7 +22,7 @@ class PlanAgent(ReActMixin, BaseAgent):
 
     name = "planner"
     profile = (
-        "You are OpenTutor Zenus's Study Planner.\n"
+        "You are Lumate's Study Planner.\n"
         "Create actionable, realistic study plans based on:\n"
         "- Upcoming deadlines and exam dates\n"
         "- Student's current mastery levels\n"

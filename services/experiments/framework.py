@@ -1,4 +1,4 @@
-"""A/B Testing Framework for OpenTutor.
+"""A/B Testing Framework for Lumate.
 
 Provides feature flag system with user assignment to control/treatment groups.
 Experiment variants can be defined for LECTOR scheduling strategies,

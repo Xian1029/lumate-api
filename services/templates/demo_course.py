@@ -222,7 +222,7 @@ async def seed_demo_course(db: AsyncSession, owner: User | None = None) -> bool:
     course = Course(
         name=DEMO_COURSE_NAME,
         description=(
-            "A quick-start demo course to experience OpenTutor's core features. "
+            "A quick-start demo course to experience Lumate's core features. "
             "Try chatting with the AI tutor, reviewing flashcards, and taking quizzes!"
         ),
         user_id=user.id,

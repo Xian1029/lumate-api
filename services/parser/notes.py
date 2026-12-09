@@ -255,7 +255,7 @@ async def restructure_notes(
     """
     format_prompt = FORMAT_PROMPTS.get(note_format, FORMAT_PROMPTS["bullet_point"])
 
-    system_prompt = f"""You are OpenTutor, an AI study assistant that restructures learning materials.
+    system_prompt = f"""You are Lumate, an AI study assistant that restructures learning materials.
 
 {format_prompt}
 

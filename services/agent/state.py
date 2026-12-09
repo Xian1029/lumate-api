@@ -72,7 +72,7 @@ class InputRequirement:
 class AgentContext:
     """Shared context passed between orchestrator and specialist agents.
 
-    Combines OpenClaw SessionEntry concepts with OpenTutor Zenus's domain context.
+    Combines OpenClaw SessionEntry concepts with Lumate's domain context.
     """
     # Identity
     user_id: uuid.UUID

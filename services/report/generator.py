@@ -29,7 +29,7 @@ Format as a short morning brief (under 200 words):
 4. One motivational insight
 
 Use friendly, casual tone. No headers longer than 3 words.
-Write the entire report in Simplified Chinese. Do not use the former product name OpenTutor.
+Write the entire report in Simplified Chinese. If a product name is needed, use Lumate.
 """
 
 WEEKLY_REPORT_PROMPT = """\
@@ -44,7 +44,7 @@ Format as a weekly report (under 400 words):
 5. Next Week's Suggestions — 2-3 concrete actions
 
 Use a supportive, data-driven tone.
-Write the entire report in Simplified Chinese. Do not use the former product name OpenTutor.
+Write the entire report in Simplified Chinese. If a product name is needed, use Lumate.
 """
 
 

@@ -33,7 +33,7 @@ async def export_study_plan_to_ical(
 
     # Get course name
     course = (await db.execute(select(Course).where(Course.id == course_id))).scalar_one_or_none()
-    course_name = course.name if course else "OpenTutor"
+    course_name = course.name if course else "Lumate"
 
     # Fetch study plan assets
     stmt = select(GeneratedAsset).where(
@@ -55,10 +55,10 @@ async def export_study_plan_to_ical(
 
     # Build iCal
     cal = Calendar()
-    cal.add("prodid", "-//OpenTutor//Study Plan//EN")
+    cal.add("prodid", "-//Lumate//Study Plan//EN")
     cal.add("version", "2.0")
     cal.add("calscale", "GREGORIAN")
-    cal.add("x-wr-calname", f"OpenTutor - {course_name}")
+    cal.add("x-wr-calname", f"Lumate - {course_name}")
 
     content = plan_asset.content or {}
     steps = content.get("steps", content.get("plan", []))

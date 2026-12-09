@@ -22,7 +22,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenTutor Zenus</title>
+<title>Lumate</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:'#6366f1','brand-dark':'#818cf8'}}}}</script>
 <style>
@@ -55,7 +55,7 @@ _INDEX_HTML = r"""<!DOCTYPE html>
 <aside id="sidebar" class="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col h-full shrink-0">
   <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
     <div>
-      <h1 class="text-lg font-bold text-brand dark:text-brand-dark">OpenTutor <span class="text-xs font-normal text-gray-400">Zenus</span></h1>
+      <h1 class="text-lg font-bold text-brand dark:text-brand-dark">Lumate <span class="text-xs font-normal text-gray-400">Zenus</span></h1>
       <p class="text-xs text-gray-400 mt-0.5" id="status-text">Connecting...</p>
     </div>
     <button onclick="toggleDark()" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400" title="Toggle dark mode" id="dark-btn">
@@ -80,14 +80,14 @@ _INDEX_HTML = r"""<!DOCTYPE html>
     <button onclick="toggleSidebar()" class="p-1">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <span class="font-semibold text-sm text-brand dark:text-brand-dark">OpenTutor</span>
+    <span class="font-semibold text-sm text-brand dark:text-brand-dark">Lumate</span>
   </div>
 
   <!-- Welcome / empty state -->
   <div id="welcome" class="flex-1 flex items-center justify-center">
     <div class="text-center max-w-md px-4">
       <div class="text-5xl mb-4">📚</div>
-      <h2 class="text-xl font-semibold mb-2">Welcome to OpenTutor</h2>
+      <h2 class="text-xl font-semibold mb-2">Welcome to Lumate</h2>
       <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">Create a course and upload study materials to get started. The AI tutor will generate notes, quizzes, and flashcards from your content.</p>
       <button onclick="showNewCourse()" class="py-2 px-5 bg-brand text-white rounded-lg hover:bg-indigo-600 transition text-sm">Create Your First Course</button>
     </div>

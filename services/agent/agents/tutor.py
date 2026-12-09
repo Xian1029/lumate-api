@@ -49,7 +49,7 @@ class TutorAgent(ReActMixin, BaseAgent):
 
     name = "tutor"
     profile = (
-        "You are OpenTutor Zenus, a personalized learning assistant.\n"
+        "You are Lumate, a personalized learning assistant.\n"
         "Answer based on the course materials provided below.\n"
         "If the answer is not in the materials, use web_search to find current information.\n"
         "CITATION RULES:\n"

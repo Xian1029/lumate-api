@@ -1,4 +1,4 @@
-# OpenTutor core runtime dependencies for host/local single-user beta.
+# Lumate core runtime dependencies for host/local single-user beta.
 # SQLite-only local mode.
 
 # Core

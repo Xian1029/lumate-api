@@ -23,6 +23,8 @@ def _serialize_notification(n: Notification) -> NotificationResponse:
             and body == "OpenTutor queued your weekly review task. Approve or inspect it from the activity panel once it starts."):
         title = "每周复习已安排"
         body = "已为你安排本周复习任务。任务开始后，可在学习活动中查看并确认。"
+    title = title.replace("OpenTutor", "Lumate")
+    body = body.replace("OpenTutor", "Lumate")
     return NotificationResponse(
         id=str(n.id),
         title=title,
@@ -31,7 +33,7 @@ def _serialize_notification(n: Notification) -> NotificationResponse:
         read=n.read,
         course_id=str(n.course_id) if n.course_id else None,
         action_url=n.action_url,
-        action_label=n.action_label,
+        action_label=n.action_label.replace("OpenTutor", "Lumate") if n.action_label else None,
         data=n.metadata_json,
         created_at=n.created_at.isoformat() if n.created_at else None,
     )

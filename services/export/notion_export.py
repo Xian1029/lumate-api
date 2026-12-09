@@ -129,7 +129,7 @@ async def export_study_plan_to_notion(
             parent={"database_id": database_id},
             properties={
                 "Name": {
-                    "title": [{"text": {"content": f"OpenTutor: {course_name}"}}],
+                    "title": [{"text": {"content": f"Lumate: {course_name}"}}],
                 },
             },
             children=children[:100],  # Notion limit

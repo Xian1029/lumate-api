@@ -209,7 +209,7 @@ async def sync_deadlines_to_calendar_tool(parameters: dict[str, Any], ctx: Any, 
         if not assignments:
             return ToolResult(success=True, output="No assignments with deadlines to export.")
 
-        lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OpenTutor//EN"]
+        lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Lumate//EN"]
         for a in assignments:
             lines.extend([
                 "BEGIN:VEVENT",

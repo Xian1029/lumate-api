@@ -1,4 +1,4 @@
-"""OpenTutor CLI — one-command local startup (OpenClaw-inspired pattern).
+"""Lumate CLI — one-command local startup (OpenClaw-inspired pattern).
 
 Usage:
     opentutor              # Start server on default port 8000
@@ -48,7 +48,7 @@ def _cmd_init(_args):
     data_dir = _ensure_data_dir()
     config_file = data_dir / "config.env"
 
-    print("\n  OpenTutor Zenus — First-Time Setup\n")
+    print("\n  Lumate — First-Time Setup\n")
 
     # 1. Detect Ollama
     print("  Checking for local LLM (Ollama)...")
@@ -174,7 +174,7 @@ def _auto_init_if_needed(data_dir: Path) -> None:
 
 
 def _cmd_start(args):
-    """Start the OpenTutor server."""
+    """Start the Lumate server."""
     data_dir = _ensure_data_dir()
 
     # Auto-init on first run (no separate 'opentutor init' needed)
@@ -215,7 +215,7 @@ def _cmd_start(args):
 
     print()
     print("  ╔══════════════════════════════════════════╗")
-    print("  ║   OpenTutor Zenus — Your Learning Site    ║")
+    print("  ║   Lumate — Your Learning Site    ║")
     print("  ╚══════════════════════════════════════════╝")
     print()
     print(f"  Web UI:    {url}")
@@ -252,7 +252,7 @@ def _cmd_start(args):
 def main():
     parser = argparse.ArgumentParser(
         prog="opentutor",
-        description="OpenTutor Zenus — your local AI learning assistant",
+        description="Lumate — your local AI learning assistant",
     )
     subparsers = parser.add_subparsers(dest="command")
 

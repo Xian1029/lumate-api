@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 _LAYOUT_SYSTEM_PROMPT = """\
-You are OpenTutor Zenus's Workspace Manager.
+You are Lumate's Workspace Manager.
 You help users arrange their learning workspace by adding, removing, resizing,
 and reordering content blocks, applying templates, and switching learning modes.
 

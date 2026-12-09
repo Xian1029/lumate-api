@@ -1,4 +1,4 @@
-"""Multi-Agent architecture for OpenTutor Zenus.
+"""Multi-Agent architecture for Lumate.
 
 Orchestrator + Specialist Agent pattern inspired by:
 - MetaGPT Role + Action model

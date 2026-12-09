@@ -67,7 +67,7 @@ async def export_session(
     return StreamingResponse(
         iter([output.getvalue()]),
         media_type="text/csv",
-        headers={"Content-Disposition": "attachment; filename=opentutor-session-export.csv"},
+        headers={"Content-Disposition": "attachment; filename=lumate-session-export.csv"},
     )
 
 
@@ -153,14 +153,14 @@ async def export_calendar(
 
     # Get course name
     course_result = await db.execute(select(Course.name).where(Course.id == course_id))
-    course_name = course_result.scalar() or "OpenTutor"
+    course_name = course_result.scalar() or "Lumate"
 
     # Build ICS
     now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//OpenTutor//Study Goals//EN",
+        "PRODID:-//Lumate//Study Goals//EN",
         f"X-WR-CALNAME:{course_name} Study Goals",
     ]
     for goal in goals:

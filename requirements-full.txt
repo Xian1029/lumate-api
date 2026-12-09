@@ -1,6 +1,6 @@
 -r requirements-core.txt
 
-# OpenTutor full dependency set for Docker, CI, and optional integrations.
+# Lumate full dependency set for Docker, CI, and optional integrations.
 
 # Redis / background infra
 redis==5.2.1

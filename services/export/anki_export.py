@@ -38,7 +38,7 @@ async def export_flashcards_to_anki(
 
     # Get course name for deck title and tags
     course = (await db.execute(select(Course).where(Course.id == course_id))).scalar_one_or_none()
-    course_name = course.name if course else "OpenTutor"
+    course_name = course.name if course else "Lumate"
 
     # Fetch flashcard batches
     stmt = select(GeneratedAsset).where(
@@ -59,7 +59,7 @@ async def export_flashcards_to_anki(
 
     model = genanki.Model(
         model_id,
-        "OpenTutor Card",
+        "Lumate Card",
         fields=[{"name": "Front"}, {"name": "Back"}],
         templates=[
             {
@@ -70,7 +70,7 @@ async def export_flashcards_to_anki(
         ],
     )
 
-    deck = genanki.Deck(deck_id, f"OpenTutor - {course_name}")
+    deck = genanki.Deck(deck_id, f"Lumate - {course_name}")
     tag = course_name.replace(" ", "_")
 
     card_count = 0

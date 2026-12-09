@@ -36,7 +36,7 @@ def _parse_course_uuid(raw: str | None) -> uuid.UUID | None:
         return None
 
 AMBIENT_MONITOR_PROMPT = """\
-You are the proactive study agent for a student using OpenTutor.
+You are the proactive study agent for a student using Lumate.
 Your job is to decide what (if anything) to do based on the student's current learning state.
 
 ## Rules

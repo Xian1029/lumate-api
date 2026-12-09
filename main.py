@@ -1,4 +1,4 @@
-"""OpenTutor Zenus API — FastAPI entry point."""
+"""Lumate API — FastAPI entry point."""
 
 import logging
 from datetime import datetime, timezone
@@ -127,7 +127,7 @@ _COMMON_ERROR_RESPONSES = {
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="OpenTutor Zenus API",
+        title="Lumate API",
         description="Personalized Learning Agent Backend",
         version="0.1.0",
         lifespan=lifespan,

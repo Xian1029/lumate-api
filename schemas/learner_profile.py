@@ -1,7 +1,7 @@
 """Learner profile schema extracted during onboarding interview.
 
 Adapted from GenMentor's LearnerProfile (github.com/GeminiLight/gen-mentor)
-with OpenTutor block-system mappings.
+with Lumate block-system mappings.
 """
 
 from __future__ import annotations
