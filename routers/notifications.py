@@ -2,8 +2,8 @@
 
 import uuid
 
-from fastapi import APIRouter, Depends, Query
-from sqlalchemy import select, update, func
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import delete, select, update, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from database import get_db
@@ -97,5 +97,32 @@ async def mark_all_read(
         .where(Notification.user_id == user.id, Notification.read == False)  # noqa: E712
         .values(read=True)
     )
+    await db.commit()
+    return {"ok": True}
+
+
+@router.delete("/notifications")
+async def clear_notifications(
+    db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    """Clear only the current user's notifications."""
+    result = await db.execute(delete(Notification).where(Notification.user_id == user.id))
+    await db.commit()
+    return {"ok": True, "deleted": result.rowcount or 0}
+
+
+@router.delete("/notifications/{notification_id}")
+async def delete_notification(
+    notification_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    """Delete one notification owned by the current user."""
+    result = await db.execute(
+        delete(Notification).where(Notification.id == notification_id, Notification.user_id == user.id)
+    )
+    if not result.rowcount:
+        raise HTTPException(status_code=404, detail="通知不存在")
     await db.commit()
     return {"ok": True}
