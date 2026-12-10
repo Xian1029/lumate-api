@@ -65,7 +65,7 @@ class Settings(BaseSettings):
     admin_initial_password: str = ""
 
     # Local Studio integration is opt-in and independent of the AI provider.
-    studio_integration_enabled: bool = False
+    studio_integration_enabled: bool = True
     studio_api_url: str = ""
     studio_public_url: str = ""
     studio_client_id: str = ""
