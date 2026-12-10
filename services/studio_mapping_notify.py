@@ -11,11 +11,13 @@ import uuid
 import httpx
 
 from config import settings
+from services.studio_config import reload_studio_config
 
 logger = logging.getLogger(__name__)
 
 
 async def notify_studio_course_changed(course_id: uuid.UUID) -> None:
+    reload_studio_config()
     if not (settings.studio_integration_enabled and settings.studio_api_url
             and settings.studio_client_id and settings.studio_client_secret):
         return

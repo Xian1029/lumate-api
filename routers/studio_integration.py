@@ -29,13 +29,77 @@ from models.learning_task import LearningTask
 from models.learning_plan import LearningPlan
 from models.studio_integration import StudioLaunch, StudioLearningResult
 from models.user import User
-from services.auth.dependency import get_current_user
+from services.auth.dependency import get_current_user, require_super_admin
+from services.studio_config import public_status, reload_studio_config, save_studio_config, validate_url
 from services.course_access import get_course_or_404
 from services.learning_plans.task_service import LearningTaskService, LearningTaskTransitionError
 
 router = APIRouter()
 provision_auth = HTTPBasic(auto_error=False)
 MAX_EVENT_BYTES = 65_536
+
+class StudioAdminConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    enabled: bool = False
+    api_url: str = Field(max_length=500)
+    public_url: str = Field(max_length=500)
+    client_id: str = Field(min_length=1, max_length=100)
+    origin: str = Field(max_length=500)
+    return_url: str = Field(max_length=500)
+    client_secret: str | None = Field(default=None, max_length=512)
+    webhook_secret: str | None = Field(default=None, max_length=512)
+
+
+@router.get("/admin/config")
+async def get_studio_admin_config(_: User = Depends(require_super_admin)):
+    return public_status()
+
+
+@router.put("/admin/config")
+async def put_studio_admin_config(body: StudioAdminConfig, _: User = Depends(require_super_admin)):
+    values = {
+        "studio_integration_enabled": body.enabled,
+        "studio_api_url": validate_url(body.api_url, "Studio API 地址"),
+        "studio_public_url": validate_url(body.public_url, "Studio 访问地址"),
+        "studio_client_id": body.client_id.strip(),
+        "studio_origin": validate_url(body.origin, "Lumate 来源地址"),
+        "studio_return_url": validate_url(body.return_url, "返回地址"),
+    }
+    if not values["studio_client_id"]:
+        raise HTTPException(422, "客户端标识不能为空")
+    current = public_status()
+    if body.client_secret:
+        values["studio_client_secret"] = body.client_secret.strip()
+    if body.webhook_secret:
+        values["studio_webhook_secret"] = body.webhook_secret.strip()
+    if body.enabled and (not (body.client_secret or current["client_secret_configured"])
+                         or not (body.webhook_secret or current["webhook_secret_configured"])):
+        raise HTTPException(422, "启用前请填写客户端密钥和 Webhook 签名密钥")
+    if body.webhook_secret and len(body.webhook_secret.strip()) < 32:
+        raise HTTPException(422, "Webhook 签名密钥至少需要 32 个字符")
+    if body.client_secret and len(body.client_secret.strip()) < 16:
+        raise HTTPException(422, "客户端密钥至少需要 16 个字符")
+    return save_studio_config(values)
+
+
+@router.post("/admin/test")
+async def test_studio_admin_config(_: User = Depends(require_super_admin)):
+    status = public_status()
+    if not status["api_url"] or not status["client_id"] or not status["client_secret_configured"]:
+        raise HTTPException(422, "请先保存 Studio API 地址、客户端标识和密钥")
+    try:
+        async with httpx.AsyncClient(timeout=8, auth=(settings.studio_client_id, settings.studio_client_secret)) as client:
+            health = await client.get(settings.studio_api_url.rstrip("/") + "/health")
+            auth_check = await client.get(settings.studio_api_url.rstrip("/") + "/api/integrations/v1/assets")
+    except httpx.HTTPError as exc:
+        raise HTTPException(502, "无法连接 Studio，请检查地址和网络") from exc
+    if health.status_code != 200:
+        raise HTTPException(502, "Studio 服务未就绪")
+    if auth_check.status_code in {401, 403}:
+        raise HTTPException(502, "客户端标识、密钥或权限范围不匹配")
+    if auth_check.status_code != 400:
+        raise HTTPException(502, "Studio 集成接口未就绪，请检查配对模式与服务地址")
+    return {"ok": True, "message": "Studio 已连接，客户端认证通过"}
 
 class ProvisionAccountRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -329,6 +393,7 @@ async def match_published_asset(body: MatchPublishedAssetRequest,
 
 
 def require_studio() -> None:
+    reload_studio_config()
     if not settings.studio_integration_enabled:
         raise HTTPException(404, "互动学习尚未启用")
     if not (settings.auth_enabled and settings.studio_api_url and settings.studio_public_url

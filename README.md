@@ -19,3 +19,5 @@ API 绑定 `127.0.0.1:8001`，Web 通过外部 Docker 网络 `lumate-network` �
 ## Studio 集成
 
 集成默认关闭。与 Studio 配对时，在 API 的 `.env` 中设置 `STUDIO_CLIENT_ID=school-platform`，并配置与 Studio 一致的客户端密钥、Webhook 签名密钥及可互访的 URL。确认两端配置和网络连通后，再设置 `STUDIO_INTEGRATION_ENABLED=true` 并重启 API。不要把实际密钥提交到 Git。
+
+管理员也可在 Web 的「设置 → Studio 互动课件配对」录入客户端标识、地址和密钥。此方式要求 API 设置 `LOCAL_ENV_FILE`（独立部署默认指向持久化数据卷内的 `/app/data/runtime.env`）和有效的 `ENCRYPTION_KEY`。密钥加密存入该文件，页面只返回已配置状态；保存后可点击「测试连接」核对 Studio 服务与客户端认证。多实例部署需共享该配置文件，或在每个实例使用一致的环境变量配置。

@@ -305,6 +305,8 @@ if _runtime_file:
         "ANTHROPIC_API_KEY", "DEEPSEEK_API_KEY", "OPENROUTER_API_KEY",
         "GEMINI_API_KEY", "GROQ_API_KEY", "OLLAMA_BASE_URL", "VLLM_BASE_URL",
         "LMSTUDIO_BASE_URL", "TEXTGENWEBUI_BASE_URL",
+        "STUDIO_INTEGRATION_ENABLED", "STUDIO_API_URL", "STUDIO_PUBLIC_URL",
+        "STUDIO_CLIENT_ID", "STUDIO_ORIGIN", "STUDIO_RETURN_URL",
     }
     for _key, _value in dotenv_values(_runtime_file, interpolate=False).items():
         if _key in _runtime_keys and _value is not None:
