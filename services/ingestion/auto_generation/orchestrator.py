@@ -109,9 +109,18 @@ async def auto_prepare(
     async with db_factory() as db:
         from models.content import CourseContentTree
         from services.content_text import is_assessment_content
+        from services.knowledge.content_linking import is_learnable_curriculum_node
+        from services.learning_progress import learnable_leaf_nodes
         from sqlalchemy import select
         rows = (await db.execute(select(CourseContentTree).where(CourseContentTree.course_id == course_id))).scalars().all()
-        has_study_material = any(is_assessment_content(
+        # Short but readable textbook lessons still need concept coverage;
+        # question generation's 80-character threshold must not suppress it.
+        has_textbook_sections = any(
+            (row.content_category or "").lower() == "textbook"
+            and is_learnable_curriculum_node(row)
+            for row in learnable_leaf_nodes(rows)
+        )
+        has_study_material = has_textbook_sections or any(is_assessment_content(
             row.title, row.content, content_category=row.content_category,
             level=row.level, source_file=row.source_file,
         ) for row in rows)

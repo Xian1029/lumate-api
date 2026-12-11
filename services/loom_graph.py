@@ -353,12 +353,22 @@ async def build_course_graph(db_factory, course_id: uuid.UUID) -> int:
     try:
         async with db_factory() as db:
             from services.loom_extraction import extract_course_concepts
-            nodes = await extract_course_concepts(db, course_id)
-            if not nodes:
-                # Single retry — transient LLM failures are common
-                import asyncio
-                await asyncio.sleep(2)
+            nodes = []
+            try:
                 nodes = await extract_course_concepts(db, course_id)
+                if not nodes:
+                    # Single retry — transient LLM failures are common
+                    import asyncio
+                    await asyncio.sleep(2)
+                    nodes = await extract_course_concepts(db, course_id)
+            except Exception:
+                logger.exception("Semantic concept extraction failed for course %s", course_id)
+                await db.rollback()
+            # The semantic extractor samples long books and skips a course
+            # once any concepts exist. Close that coverage gap for every
+            # readable textbook lesson, including repeat imports and outages.
+            from services.knowledge.textbook_coverage import ensure_textbook_section_concepts
+            added = await ensure_textbook_section_concepts(db, course_id)
             # Link same-name concepts across courses
             await link_cross_course_concepts(db, course_id)
             # Compute proactive interference matrix (LECTOR paper, arXiv 2508.03275)
@@ -367,7 +377,7 @@ async def build_course_graph(db_factory, course_id: uuid.UUID) -> int:
                 await compute_interference_matrix(db, course_id)
             except (ImportError, RuntimeError, OSError):
                 logger.debug("Interference matrix computation skipped (embedding unavailable)")
-            return len(nodes)
+            return len(nodes) + added
     except (ConnectionError, TimeoutError, RuntimeError, ValueError, OSError) as e:
         logger.exception("LOOM graph building failed for course %s: %s", course_id, e)
         return 0

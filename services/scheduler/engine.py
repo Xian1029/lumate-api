@@ -56,6 +56,12 @@ from services.scheduler.engine_jobs_proactive import (  # noqa: F401
 
 logger = logging.getLogger(__name__)
 
+
+async def _textbook_concept_backfill_job() -> None:
+    from database import async_session
+    from services.knowledge.textbook_coverage import backfill_existing_textbook_concepts
+    await backfill_existing_textbook_concepts(async_session)
+
 scheduler = AsyncIOScheduler()
 
 _SCHEDULED_JOBS: list[tuple] = [
@@ -76,6 +82,7 @@ _SCHEDULED_JOBS: list[tuple] = [
     # Phase 4: Training + linking
     (bkt_training_job, CronTrigger(day_of_week="sat", hour=3, minute=0), "bkt_training", "BKT Training"),
     (cross_course_linking_job, IntervalTrigger(hours=12), "cross_course_linking", "Cross-Course Knowledge Linking"),
+    (_textbook_concept_backfill_job, IntervalTrigger(hours=12), "textbook_concept_backfill", "Textbook Concept Coverage"),
     # Phase 2: Heartbeat — LECTOR-powered review reminders
     (heartbeat_review_job, IntervalTrigger(hours=6), "heartbeat_review", "Heartbeat Review (LECTOR semantic reminders)"),
 ]

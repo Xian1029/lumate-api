@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 
@@ -678,6 +679,12 @@ async def run_startup_hooks() -> None:
     await _cleanup_stale_provisional_workspaces()
     await _backfill_question_catalog()
     await _maybe_seed_system_data()
+    # Existing published textbooks receive the same section coverage as new
+    # uploads. Run after startup in small pages so readiness is not delayed.
+    from database import async_session
+    from services.agent.background_runtime import track_background_task
+    from services.knowledge.textbook_coverage import backfill_existing_textbook_concepts
+    track_background_task(asyncio.create_task(backfill_existing_textbook_concepts(async_session)))
     # Account-scoped cloud credentials are resolved per request in multi-user
     # mode. Local desktop runtimes must not be probed or advertised there.
     if _should_run_health_monitor() and settings.deployment_mode == "single_user":
